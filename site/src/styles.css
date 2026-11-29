@@ -247,3 +247,7 @@ small.erreur { color: var(--alerte); font-size: .76rem; }
 
 .credits-pastille { font-size: .72rem; margin-left: .6rem; padding: .1rem .5rem; border: 1px solid var(--filet, currentColor); border-radius: 999px; opacity: .8; text-decoration: none; color: inherit; white-space: nowrap; align-self: center; }
 .credits-pastille:hover { opacity: 1; }
+.pastille-type.detecte, .pastille-type.redaction { background: var(--pale); }
+.pastille-type.pret { background: var(--accent); }
+.pastille-type.erreur, .pastille-type.credits { background: var(--alerte); }
+.bandeau-notif.erreur, .bandeau-notif.credits { border-left-color: var(--alerte); }

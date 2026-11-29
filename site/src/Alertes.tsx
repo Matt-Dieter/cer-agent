@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "./supabase";
 
-export type Notif = { id: number; type: "depose" | "redepose" | "echec"; titre: string; message: string; prosit_id: string | null; lu: boolean; cree_le: string };
+export type Notif = { id: number; type: "depose" | "redepose" | "echec" | "detecte" | "redaction" | "pret" | "erreur" | "credits"; titre: string; message: string; prosit_id: string | null; lu: boolean; cree_le: string };
 
 // Notifications reçues en temps réel : compteur dans la barre, titre de l'onglet et bandeau qui s'affiche tout de suite
 export function useAlertes(userId: string) {
