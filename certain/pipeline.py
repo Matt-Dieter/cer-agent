@@ -39,6 +39,66 @@ def rest(methode, table, requete="", corps=None):
     return appel(methode, f"/rest/v1/{table}{requete}", corps, {"Prefer": "return=representation"})
 
 
+# ── Formes propres à chaque membre ──────────────────────────────────────────────────────────────
+# Mêmes valeurs que site/src/theme.ts. Une clé restée à sa valeur par défaut n'a pas été choisie par l'étudiant :
+# on la complète avec un préréglage différent pour chaque membre d'un même dossier, pour que deux CER ne se ressemblent pas.
+DEFAUT = {"police": "Calibri", "police_titres": "Calibri", "taille": 11, "interligne": 1.15, "couleur_principale": "2F3437",
+          "couleur_accent": "0F766E", "garde": "bandeau", "titres": "filet", "numerotation": "romain", "tableaux": "raye",
+          "encadres": "barre", "sommaire": False, "pagination": "page_sur", "entete": "complet", "marges": "normales"}
+PRESETS = [
+    {"police": "Cambria", "police_titres": "Cambria", "garde": "centree", "titres": "simple", "tableaux": "grille", "encadres": "cadre",
+     "sommaire": True, "pagination": "tiret", "entete": "titre", "couleur_principale": "1F2430", "couleur_accent": "1D4F91", "interligne": 1.5, "marges": "larges"},
+    {"police": "Segoe UI", "police_titres": "Segoe UI", "garde": "moderne", "titres": "numero", "numerotation": "decimal", "tableaux": "lignes",
+     "encadres": "fond", "pagination": "numero", "couleur_principale": "27272A", "couleur_accent": "BE185D"},
+    {"police": "Garamond", "police_titres": "Garamond", "garde": "cadre", "titres": "capitales", "tableaux": "minimal", "sommaire": True,
+     "entete": "titre", "couleur_principale": "1E2235", "couleur_accent": "8A6A12", "taille": 12},
+    {"police": "Lato", "police_titres": "Lato", "garde": "sobre", "titres": "bande", "numerotation": "decimal", "tableaux": "minimal",
+     "encadres": "fond", "pagination": "numero", "entete": "aucun", "couleur_principale": "1C2B22", "couleur_accent": "3F6212", "marges": "larges"},
+    {"police": "Georgia", "police_titres": "Century Gothic", "garde": "colonne", "titres": "filet", "tableaux": "grille", "encadres": "barre",
+     "couleur_principale": "3B2A23", "couleur_accent": "B45309", "interligne": 1.5},
+]
+
+
+def themes_distincts(membres):
+    """Complète les clés laissées par défaut avec un préréglage propre à chaque membre (ordre stable par id)."""
+    for rang, m in enumerate(sorted(membres, key=lambda x: x["etudiant_id"])):
+        t = dict(m["etudiants"].get("theme") or {})
+        p = PRESETS[(rang + int(m["etudiant_id"][:2], 16)) % len(PRESETS)]
+        for k, v in p.items():
+            if t.get(k, DEFAUT.get(k)) == DEFAUT.get(k):
+                t[k] = v
+        m["etudiants"]["theme"] = t
+
+
+def extraire_images(dossier):
+    """Extrait les images des documents Word et PowerPoint du dossier dans images/, avec leur diapositive, et écrit images.json."""
+    import re, zipfile
+    sortie, liste = dossier / "images", []
+    for doc in sorted(list(dossier.glob("*.pptx")) + list(dossier.glob("*.docx")) + list(dossier.glob("perso/*/*.pptx")) + list(dossier.glob("perso/*/*.docx"))):
+        try:
+            z = zipfile.ZipFile(doc)
+        except zipfile.BadZipFile:
+            continue
+        diapo = {}
+        for n in z.namelist():                                      # image -> numéro de diapositive (PowerPoint)
+            m = re.match(r"ppt/slides/_rels/slide(\d+)\.xml\.rels$", n)
+            if m:
+                for cible in re.findall(r'Target="\.\./media/([^"]+)"', z.read(n).decode("utf-8", "ignore")):
+                    diapo.setdefault(cible, int(m.group(1)))
+        for n in z.namelist():
+            if not re.match(r"(ppt|word)/media/.+\.(png|jpe?g|gif|bmp|emf|wmf)$", n, re.I):
+                continue
+            data = z.read(n)
+            if len(data) < 12_000:                                  # icônes, puces, petits logos
+                continue
+            nom = f"{doc.stem}_{Path(n).name}"
+            sortie.mkdir(exist_ok=True)
+            (sortie / nom).write_bytes(data)
+            liste.append({"fichier": f"images/{nom}", "document": str(doc.relative_to(dossier)), "diapositive": diapo.get(Path(n).name), "octets": len(data)})
+    (dossier / "images.json").write_text(json.dumps(liste, ensure_ascii=False, indent=2))
+    return len(liste)
+
+
 def a_rediger():
     """Un dossier par (devoir Moodle, promotion). Les prosits individuels du même devoir sont rédigés ensemble :
     fond commun (mêmes faits), une version par étudiant. Chaque étudiant garde son prosit et ne voit pas les autres."""
@@ -103,6 +163,8 @@ def a_rediger():
                     if o["name"].split(".")[0] in ("aller", "retour"):
                         telecharger(f"{p['id']}/perso/{d['name']}/{o['name']}", dossier / "perso" / d["name"] / o["name"])
                         perso.setdefault(d["name"], {})[o["name"].split(".")[0]] = f"perso/{d['name']}/{o['name']}"
+        themes_distincts(membres)
+        nb_images = extraire_images(dossier)
         fiche = {
             "id": base["id"], "prosits": [p["id"] for p in retenus],
             "numero": base["numero"], "notion": base["notion"], "cours": base["cours"], "cmid": base["cmid"],
@@ -114,7 +176,7 @@ def a_rediger():
         (dossier / "prosit.json").write_text(json.dumps(fiche, ensure_ascii=False, indent=2))
         print(f"{dossier}\tProsit {base['numero']} — {base['notion']}\t{len(membres)} membre(s)\tdocs: "
               f"{', '.join(sorted(x.name for x in dossier.iterdir() if x.is_file() and x.name != 'prosit.json')) or 'aucun'}"
-              f"\tdocuments perso : {sum(len(v) for v in perso.values())}")
+              f"\tdocuments perso : {sum(len(v) for v in perso.values())}\timages : {nb_images}")
 
 
 def livrer(dossier):

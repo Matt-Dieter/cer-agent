@@ -45,7 +45,7 @@ Page de garde : « CER PROSIT N », sujet, sous-titre éventuel, puis seulement 
 
 **I. RAPPEL DU PROSIT ALLER** — 1. Mots clés (8 à 14, chacun défini en une ligne) · 2. Contexte (3 à 5 phrases) · 3. Besoins · 4. Problématique (une question, en encadré) · 5. Contraintes · 6. Généralisation (une ligne) · 7. Pistes de solution (3 à 4, formulées comme des questions discutables) · 8. Plan d'action (5 à 8 étapes, verbes à l'infinitif).
 
-**II. RÉALISATION DU PLAN D'ACTION** — introduction, puis une section par étape du plan, même numéro, même ordre, intitulé identique ou forme nominale (même forme partout). Chaque section : définition sourcée → explication → application au cas de l'énoncé → exemple concret. Au moins un tableau toutes les deux étapes, légendé « Tableau N – titre » au-dessus et cité dans le texte.
+**II. RÉALISATION DU PLAN D'ACTION** — introduction, puis une section par étape du plan, même numéro, même ordre, intitulé identique ou forme nominale (même forme partout). Chaque section : définition sourcée → explication → application au cas de l'énoncé → exemple concret. Au moins un tableau toutes les deux étapes, légendé « Tableau N – titre » au-dessus et cité dans le texte. **Au moins deux figures** dans la partie II (voir « Illustrations »), légendées « Figure N – titre (source) » sous l'image et citées dans le texte.
 
 **III. VALIDATION DES PISTES DE SOLUTION** — pour chaque piste : « **Piste N : <énoncé exact>** », verdict, justification de 3 à 6 phrases appuyée sur la partie II et au moins une source.
 
@@ -61,7 +61,7 @@ Page de garde : « CER PROSIT N », sujet, sous-titre éventuel, puis seulement 
 4. **Rédiger** II, III, conclusion, bibliographie : français correct, ton de rapport d'ingénieur, « nous » pour le groupe, sigles expliqués à leur première apparition, paraphrase (aucune phrase copiée), termes clés en gras, 6 à 10 pages hors garde.
 5. **Mettre en forme** un .docx maître selon la charte, avec le skill docx.
 6. **Décliner** : une version par membre.
-   - **Fond commun, obligatoire** : mêmes mots clés, problématique, pistes, plan d'action, verdicts, sources, chiffres et tableaux (mêmes données). Le prosit aller et le retour du groupe restent la référence de tous.
+   - **Fond commun, obligatoire** : même liste de mots clés, même problématique, mêmes pistes, même plan d'action, mêmes verdicts, sources et chiffres. Les données des tableaux sont les mêmes, leur présentation diffère. Le prosit aller et le retour du groupe restent la référence de tous.
    - **Contenu propre à chaque membre** : voir « Contenu propre à chaque membre » ci-dessous. Les versions ne se limitent pas à des phrases reformulées : l'angle, les exemples, les sources mises en avant, la construction des paragraphes et les tableaux diffèrent, sans qu'aucun fait ni verdict ne change.
    - **Thème propre à chaque membre** : appliquer `theme` (voir « Thèmes »).
    - Nom de fichier : `CER_Prosit_<N>_<NOM>_<Prenom>.docx` (sans accents ni espaces).
@@ -73,7 +73,9 @@ Page de garde : « CER PROSIT N », sujet, sous-titre éventuel, puis seulement 
 
 Objectif : deux étudiants du même groupe ne rendent pas le même texte. Ce qui est **commun** ne change jamais ; ce qui est **propre** change réellement, pas seulement par synonymes.
 
-**Commun, identique dans toutes les versions qui s'appuient sur les mêmes documents** (décisions du groupe et faits) : problématique, mots clés, pistes (énoncé complet), plan d'action (étapes et ordre), verdicts, chiffres, noms et sources réellement ouvertes. Aucun membre n'invente un fait, une source ou un verdict que les autres n'ont pas.
+**Commun, identique dans toutes les versions qui s'appuient sur les mêmes documents** (décisions du groupe et faits) : problématique, liste des mots clés, pistes (énoncé complet), plan d'action (étapes et ordre), verdicts, chiffres, noms et sources réellement ouvertes. Aucun membre n'invente un fait, une source ou un verdict que les autres n'ont pas.
+
+**Rien n'est recopié d'une version à l'autre, même dans la partie I** : la définition de chaque mot clé, le contexte, les besoins et contraintes sont reformulés pour chaque membre (même sens, autres mots et autre construction de phrase) ; les intitulés des sous-parties (1.1, 2.1…) diffèrent ; l'introduction de II, les phrases de transition et les légendes aussi. Seuls restent identiques mot pour mot : la problématique, l'énoncé des pistes, les étapes du plan d'action, les noms propres, chiffres et la bibliographie.
 
 **Propre à chaque membre**, à faire varier dans les parties II, III, la conclusion et l'introduction de II :
 1. **Angle d'application** : dans chaque étape, relier la notion à un moment ou un personnage différent de l'énoncé (chacun choisit sa scène, sans contredire l'énoncé).
@@ -92,9 +94,18 @@ Objectif : deux étudiants du même groupe ne rendent pas le même texte. Ce qui
 | `angle` | technique, metier, mixte [mixte] | technique : architecture, outils, formalisation ; metier : parties prenantes, risques, organisation. |
 | `exemples` | cas_enonce, autres_domaines [cas_enonce] | cas_enonce : exemples pris dans le cas du prosit ; autres_domaines : exemples d'autres secteurs, sourcés. |
 
-**Sans réglage** (ou réglages identiques entre deux membres), différencier quand même : tirer une combinaison propre à chaque membre à partir de `id_etudiant` (par exemple, rang du membre trié par `id_etudiant` : 1er = angle technique et ton formel, 2e = angle metier et ton pedagogique, 3e = ton direct et exemples d'autres domaines, puis recommencer).
+Le pipeline complète déjà les thèmes laissés par défaut avec un préréglage différent par membre : applique le `theme` reçu tel quel.
 
-**Contrôle de différence** : après rédaction, lancer `python certain/similarite.py <dossier>` ; il compare les versions deux à deux. Seuil : moins de 30 % de paragraphes de II et III dont la ressemblance dépasse 0,8, et aucune partie II ou III entièrement identique. Au-delà, réécrire la version la plus proche d'une autre avec un autre angle ou d'autres exemples, puis relancer. Le script ne juge pas les faits : relire à part que les verdicts, chiffres et sources sont identiques.
+**Sans réglage de rédaction** (ou réglages identiques entre deux membres), différencier quand même : tirer une combinaison propre à chaque membre à partir de `id_etudiant` (par exemple, rang du membre trié par `id_etudiant` : 1er = angle technique et ton formel, 2e = angle metier et ton pedagogique, 3e = ton direct et exemples d'autres domaines, puis recommencer).
+
+**Contrôle de différence** : après rédaction, lancer `python certain/similarite.py <dossier>` ; il compare les versions deux à deux sur tout le document (parties I, II, III, conclusion et cellules des tableaux ; la garde et la bibliographie sont exclues). Seuil : **moins de 12 %** de paragraphes dont la ressemblance dépasse 0,75 avec un paragraphe de l'autre version. Au-delà, réécrire la version la plus proche d'une autre avec un autre angle ou d'autres exemples, puis relancer. Le script ne juge pas les faits : relire à part que les verdicts, chiffres et sources sont identiques.
+
+## Illustrations
+
+Un CER sans image paraît bâclé. Chaque version contient **au moins deux figures** dans la partie II :
+1. **Images du prosit retour et de l'aller** : `images.json` (préparé par le pipeline) liste les images extraites de `retour.*`, `aller.*` et des ressources du cours, avec leur document et leur diapositive. Ouvre-les (outil Read sur l'image) et garde celles qui expliquent une notion : schémas, architectures, captures de configuration, tableaux dessinés. Écarte logos, photos de personnes, fonds décoratifs et icônes. Légende : « Figure N – titre (source : prosit retour du groupe, diapositive X) » ou « (source : ressource du cours « nom ») ».
+2. **Schéma réalisé pour le CER** quand les documents n'offrent pas assez d'images utiles : dessine un schéma clair (architecture, étapes d'un protocole, comparaison) avec matplotlib (`pip install matplotlib` si besoin), en PNG 200 ppp, couleurs du thème du membre, texte en français lisible à l'impression. Légende : « Figure N – titre (schéma de l'auteur d'après <source> ) ». Il ne montre que des faits présents dans les sources.
+3. Insertion : largeur 12 à 15 cm, centrée, légende en dessous (taille − 1 pt, italique), figure citée dans le texte (« voir Figure 2 »). Les membres peuvent choisir des figures différentes ou les placer à des étapes différentes ; les faits qu'elles montrent restent les mêmes.
 
 ## Thèmes (personnalisation propre à chaque membre)
 
