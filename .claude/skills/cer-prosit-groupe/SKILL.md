@@ -75,7 +75,7 @@ Objectif : deux étudiants du même groupe ne rendent pas le même texte. Ce qui
 
 **Commun, identique dans toutes les versions qui s'appuient sur les mêmes documents** (décisions du groupe et faits) : problématique, liste des mots clés, pistes (énoncé complet), plan d'action (étapes et ordre), verdicts, chiffres, noms et sources réellement ouvertes. Aucun membre n'invente un fait, une source ou un verdict que les autres n'ont pas.
 
-**Rien n'est recopié d'une version à l'autre, même dans la partie I** : la définition de chaque mot clé, le contexte, les besoins et contraintes sont reformulés pour chaque membre (même sens, autres mots et autre construction de phrase) ; les intitulés des sous-parties (1.1, 2.1…) diffèrent ; l'introduction de II, les phrases de transition et les légendes aussi. Seuls restent identiques mot pour mot : la problématique, l'énoncé des pistes, les étapes du plan d'action, les noms propres, chiffres et la bibliographie.
+**Peuvent rester identiques** : la partie I entière (définitions des mots clés, contexte, besoins, contraintes) et les intitulés des sous-parties. **Doivent différer** : tout le texte des parties II et III, la conclusion, l'introduction de II, les transitions, les tableaux (présentation) et les légendes.
 
 **Propre à chaque membre**, à faire varier dans les parties II, III, la conclusion et l'introduction de II :
 1. **Angle d'application** : dans chaque étape, relier la notion à un moment ou un personnage différent de l'énoncé (chacun choisit sa scène, sans contredire l'énoncé).
@@ -98,7 +98,7 @@ Le pipeline complète déjà les thèmes laissés par défaut avec un prérégla
 
 **Sans réglage de rédaction** (ou réglages identiques entre deux membres), différencier quand même : tirer une combinaison propre à chaque membre à partir de `id_etudiant` (par exemple, rang du membre trié par `id_etudiant` : 1er = angle technique et ton formel, 2e = angle metier et ton pedagogique, 3e = ton direct et exemples d'autres domaines, puis recommencer).
 
-**Contrôle de différence** : après rédaction, lancer `python certain/similarite.py <dossier>` ; il compare les versions deux à deux sur tout le document (parties I, II, III, conclusion et cellules des tableaux ; la garde et la bibliographie sont exclues). Seuil : **moins de 12 %** de paragraphes dont la ressemblance dépasse 0,75 avec un paragraphe de l'autre version. Au-delà, réécrire la version la plus proche d'une autre avec un autre angle ou d'autres exemples, puis relancer. Le script ne juge pas les faits : relire à part que les verdicts, chiffres et sources sont identiques.
+**Contrôle de différence** : après rédaction, lancer `python certain/similarite.py <dossier>` ; il compare les versions deux à deux de la partie II à la conclusion (cellules des tableaux comprises ; la partie I et la bibliographie sont exclues). Seuil : **moins de 12 %** de paragraphes dont la ressemblance dépasse 0,75 avec un paragraphe de l'autre version. Au-delà, réécrire la version la plus proche d'une autre avec un autre angle ou d'autres exemples, puis relancer. Le script ne juge pas les faits : relire à part que les verdicts, chiffres et sources sont identiques.
 
 ## Illustrations
 

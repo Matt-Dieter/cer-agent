@@ -2,8 +2,8 @@
 
     python certain/similarite.py travail/<prosit_id>
 
-Pour chaque paire : part des paragraphes (parties I à conclusion, cellules de tableaux comprises ; garde et bibliographie
-exclues) qui ressemblent à plus de 0,75 à un paragraphe de l'autre version. Seuil du skill : moins de 12 %.
+Pour chaque paire : part des paragraphes (partie II à conclusion, cellules de tableaux comprises ; partie I et bibliographie
+exclues, elles peuvent être identiques) qui ressemblent à plus de 0,75 à un paragraphe de l'autre version. Seuil du skill : moins de 12 %.
 Ne juge pas les faits : à relire à part (verdicts, chiffres, sources identiques).
 """
 import difflib, itertools, re, sys
@@ -15,7 +15,7 @@ SEUIL_PARAGRAPHE, SEUIL_PART = 0.75, 0.12
 
 
 def paragraphes(chemin):
-    """Texte de la partie I à la conclusion, dans l'ordre du document (paragraphes et cellules de tableaux)."""
+    """Texte de la partie II à la conclusion, dans l'ordre du document (paragraphes et cellules de tableaux)."""
     d = docx.Document(chemin)
     blocs, dedans = [], False
     for el in d.element.body.iterchildren():
@@ -28,7 +28,7 @@ def paragraphes(chemin):
             continue
         for brut in textes:
             t = re.sub(r"\s+", " ", brut).strip()
-            if re.match(r"^(I|1)\.?\s", t) and "RAPPEL" in t.upper():
+            if re.match(r"^(II|2)\.?\s", t) and "RÉALISATION" in t.upper():
                 dedans = True
             if re.match(r"^BIBLIOGRAPHIE", t.upper()):
                 return blocs
@@ -47,7 +47,7 @@ def main(dossier):
     for a, b in itertools.combinations(textes, 2):
         pa, pb = textes[a], textes[b]
         if not pa or not pb:
-            print(f"{a} / {b} : partie I introuvable, contrôle impossible")
+            print(f"{a} / {b} : partie II introuvable, contrôle impossible")
             ok = False
             continue
         proches = sum(1 for x in pa if max(difflib.SequenceMatcher(None, x, y).ratio() for y in pb) > SEUIL_PARAGRAPHE)
