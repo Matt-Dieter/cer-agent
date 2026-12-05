@@ -1,0 +1,2 @@
+-- Correctif : le déclencheur de suivi « Rédaction lancée » plantait (conversion record → prosit_membres) et bloquait tout lancement
+-- (voir la version corrigée de prive.suivi_prosit dans 0022_suivi_alertes.sql)

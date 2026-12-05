@@ -136,6 +136,13 @@ Deno.serve(async (req) => {
       const info = await ws(jeton, "core_webservice_get_site_info");
       for (const ec of await ws(jeton, "core_enrol_get_users_courses", { userid: String(info.userid) })) acces.set(ec.id, ec.lastaccess ?? 0);
     } catch { /* sans cette information, pas de rattrapage des dates périmées */ }
+    // Devoirs déjà suivis par un camarade de la même promotion ces 21 derniers jours : le cours est en cours pour toute la promotion
+    const enCours = new Set<number>();
+    if (e.promotion) {
+      const { data: suivis } = await admin.from("prosits").select("cmid").eq("promotion", e.promotion)
+        .gte("cree_le", new Date(Date.now() - 21 * 86400_000).toISOString());
+      for (const x of suivis ?? []) if (x.cmid) enCours.add(x.cmid);
+    }
 
     for (const c of cours) {
       for (const d of c.assignments) {
@@ -148,10 +155,11 @@ Deno.serve(async (req) => {
         if (dd.cutoffdate && dd.cutoffdate < maintenant) { note("devoir fermé (cutoff " + new Date(dd.cutoffdate * 1000).toISOString() + ")"); continue; }
 
         // Devoir réutilisé d'une année sur l'autre sans mise à jour des dates (fréquent en 2e année) : s'il est encore ouvert
-        // et que l'étudiant a ouvert le cours ces 14 derniers jours, l'échéance est ramenée à l'année en cours.
+        // et que l'étudiant a ouvert le cours ces 14 derniers jours (ou qu'un camarade de sa promotion le suit déjà),
+        // l'échéance est ramenée à l'année en cours.
         let echeance = d.duedate;
         let estimee = false;
-        if (echeance && echeance < maintenant - RATTRAPAGE_J * 86400 && (acces.get(c.id) ?? 0) > maintenant - 14 * 86400) {
+        if (echeance && echeance < maintenant - RATTRAPAGE_J * 86400 && ((acces.get(c.id) ?? 0) > maintenant - 14 * 86400 || enCours.has(d.cmid))) {
           const x = new Date(echeance * 1000);
           while (x.getTime() / 1000 < maintenant - 7 * 86400) x.setFullYear(x.getFullYear() + 1);
           if (x.getTime() / 1000 <= maintenant + HORIZON_J * 86400) { echeance = Math.floor(x.getTime() / 1000); estimee = true; }

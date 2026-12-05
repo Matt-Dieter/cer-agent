@@ -39,7 +39,7 @@ create trigger suivi_membre after insert or update of fichier on public.prosit_m
 
 -- Rédaction lancée ou impossible : un message par étudiant concerné
 create or replace function prive.suivi_prosit() returns trigger language plpgsql security definer set search_path = '' as $$
-declare m record;
+declare m public.prosit_membres;
 begin
   if new.statut = 'en_attente' and old.statut is distinct from 'en_attente' and old.statut is distinct from 'en_redaction' then
     for m in select * from public.prosit_membres where prosit_id = new.id loop
